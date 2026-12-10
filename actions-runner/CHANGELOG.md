@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Faustvii/containers/compare/actions-runner-v1.0.0...actions-runner-v1.1.0) (2026-12-10)
+
+
+### Features
+
+* **container:** update image ghcr.io/home-operations/actions-runner (2.338.2 ➔ 2.339.0) ([#56](https://github.com/Faustvii/containers/issues/56)) ([bfdac8c](https://github.com/Faustvii/containers/commit/bfdac8c92392a37f07fc4678b3ae2bf4a4c29784))
+
 ## 1.0.0 (2026-10-27)
 
 
