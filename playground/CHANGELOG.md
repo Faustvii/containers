@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0](https://github.com/Faustvii/containers/compare/playground-v1.0.2...playground-v1.1.0) (2026-12-18)
+
+
+### Features
+
+* **container:** update image alpine (3.24 ➔ 3.25) ([#50](https://github.com/Faustvii/containers/issues/50)) ([3ab81b5](https://github.com/Faustvii/containers/commit/3ab81b5034d78af901149d34bf2f9b70cf158620))
+
+
+### Bug Fixes
+
+* **container:** update image alpine (5cae533 ➔ deacde4) ([#59](https://github.com/Faustvii/containers/issues/59)) ([7c66170](https://github.com/Faustvii/containers/commit/7c66170af6b9c6085b8a6444493f9364605f8174))
+* **container:** update image alpine (6944791 ➔ 5cae533) ([#58](https://github.com/Faustvii/containers/issues/58)) ([70d51ff](https://github.com/Faustvii/containers/commit/70d51ff6e73c1ab0e293e939271140fb650f84db))
+* **container:** update image alpine (c0842bd ➔ 6944791) ([#52](https://github.com/Faustvii/containers/issues/52)) ([d1e5af5](https://github.com/Faustvii/containers/commit/d1e5af5120616d5a73d6cfea423ff487ace46edf))
+
 ## [1.0.2](https://github.com/Faustvii/containers/compare/playground-v1.0.1...playground-v1.0.2) (2026-11-17)
 
 
