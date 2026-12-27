@@ -3,12 +3,12 @@
 Extends Optio's `optio-agent-base` image with `dockerd` and `mise`. Optio
 publishes no Docker-in-Docker image, so this image adds the layer from Optio's
 `images/dind.Dockerfile`. The entrypoint files `dind-entrypoint.sh` and
-`fakerk.py` are copied from Optio v0.30.0 (MIT licence). Update them when the
-base image moves to a new Optio release. Renovate does not auto-merge the base
+`fakerk.py` are copied from Optio v0.30.0 (MIT licence). When the base image
+moves to a new Optio release, update them. Renovate does not auto-merge the base
 image, so a person can update the files in the same pull request. The copy has
-one change: the entrypoint starts `fakerk.py` with `/usr/bin/python3`. A
-repository that installs Python with mise puts a `python3` shim first on the
-`PATH`, and that shim can fail before the repository is cloned.
+one change: the entrypoint starts `fakerk.py` with `/usr/bin/python3`. If a
+repository installs Python with mise, a `python3` shim comes first on the
+`PATH`. That shim can fail before the repository is cloned.
 
 Containers cannot run privileged inside this dockerd: runc fails to reopen
 `/dev/null`. Testcontainers starts its Ryuk cleanup container as privileged by
@@ -29,6 +29,14 @@ own tools with `mise install` from its `mise.toml`, in Optio's pod setup
 commands. The mise data directory is in `/home/agent`, which is the repo pod's
 volume, so a pod restart reuses the installed tools. The image puts the mise
 shims on the `PATH` and trusts the `mise.toml` files under `/workspace`.
+
+The image also holds the OpenCode provider for the in-cluster LLMKube
+ModelRouter, in `/opt/opencode/opencode.json`, with the models and their
+context limits. `OPENCODE_CONFIG_DIR` points OpenCode at that folder. Optio
+runs a repository's setup commands only in repo pods. Its other pods, such as
+the Optio Agent chat, get the provider only from the image. OpenCode reads
+the folder in addition to the per-run `OPENCODE_CONFIG` that Optio sets. To
+add a model, add it to `opencode.json` and release the image.
 
 Build locally from this directory:
 

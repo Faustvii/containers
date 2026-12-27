@@ -29,6 +29,13 @@ COPY dind-entrypoint.sh /opt/optio/dind-entrypoint.sh
 COPY fakerk.py /opt/optio/fakerk.py
 RUN chmod +x /opt/optio/dind-entrypoint.sh
 
+# The OpenCode provider for the in-cluster LLMKube ModelRouter. Optio runs
+# a repo's setup commands only in repo pods, so its other pods (the Optio
+# Agent chat, PR reviews) get the provider only from the image.
+# OPENCODE_CONFIG_DIR is read next to the per-run OPENCODE_CONFIG that Optio
+# sets. OpenCode writes a .gitignore into the folder, so agent owns it.
+COPY --chown=agent:agent opencode.json /opt/opencode/opencode.json
+
 USER agent
 
 # Testcontainers starts its Ryuk cleanup container as privileged by default.
@@ -38,6 +45,7 @@ ENV DOCKER_HOST=unix:///var/run/docker.sock \
     TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=false \
     MISE_YES=1 \
     MISE_TRUSTED_CONFIG_PATHS=/workspace \
+    OPENCODE_CONFIG_DIR=/opt/opencode \
     PATH=/home/agent/.local/share/mise/shims:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ENTRYPOINT ["/opt/optio/dind-entrypoint.sh"]
