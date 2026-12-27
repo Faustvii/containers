@@ -22,7 +22,9 @@ RUN apt-get update \
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
 
 # Optio starts dockerd through this entrypoint (apps/api/src/services/dind-pod.ts).
-# Copied unchanged from images/ at Optio v0.30.0 (MIT licence).
+# Copied from images/ at Optio v0.30.0 (MIT licence). dind-entrypoint.sh has
+# one local change, /usr/bin/python3 for fakerk.py (see the README). Keep it
+# when you copy a new release.
 COPY dind-entrypoint.sh /opt/optio/dind-entrypoint.sh
 COPY fakerk.py /opt/optio/fakerk.py
 RUN chmod +x /opt/optio/dind-entrypoint.sh
@@ -30,7 +32,7 @@ RUN chmod +x /opt/optio/dind-entrypoint.sh
 USER agent
 
 # Testcontainers starts its Ryuk cleanup container as privileged by default.
-# The nested rootless dockerd cannot start privileged containers (runc fails
+# The nested dockerd cannot start privileged containers (runc fails
 # to reopen /dev/null), so Ryuk runs unprivileged.
 ENV DOCKER_HOST=unix:///var/run/docker.sock \
     TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=false \
