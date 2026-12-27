@@ -1,0 +1,28 @@
+# Optio agent (Docker-in-Docker and mise)
+
+Extends Optio's `optio-agent-base` image with `dockerd` and `mise`. Optio
+publishes no Docker-in-Docker image, so this image adds the layer from Optio's
+`images/dind.Dockerfile`. The entrypoint files `dind-entrypoint.sh` and
+`fakerk.py` are copied unchanged from Optio v0.30.0 (MIT licence). Update them
+when the base image moves to a new Optio release.
+
+Repo pods for Bookarr use this image. Bookarr's tests use Testcontainers, which
+needs a Docker daemon. Optio runs `dockerd` in a privileged pod inside a pod
+user namespace (`dockerInDocker.privileged` in the Helm chart).
+
+The image does not include a language toolchain. Each repository installs its
+own tools with `mise install` from its `mise.toml`, in Optio's pod setup
+commands. The mise data directory is in `/home/agent`, which is the repo pod's
+volume, so a pod restart reuses the installed tools. The image puts the mise
+shims on the `PATH` and trusts the `mise.toml` files under `/workspace`.
+
+Build locally from this directory:
+
+```sh
+docker buildx bake
+```
+
+The release workflow publishes
+`ghcr.io/faustvii/containers/optio-agent-dind:<version>`. The home-ops Optio
+HelmRelease uses the prefix `ghcr.io/faustvii/containers/optio-agent-` with
+the repo preset `dind`.
