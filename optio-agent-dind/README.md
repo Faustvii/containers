@@ -3,8 +3,22 @@
 Extends Optio's `optio-agent-base` image with `dockerd` and `mise`. Optio
 publishes no Docker-in-Docker image, so this image adds the layer from Optio's
 `images/dind.Dockerfile`. The entrypoint files `dind-entrypoint.sh` and
-`fakerk.py` are copied unchanged from Optio v0.30.0 (MIT licence). Update them
-when the base image moves to a new Optio release.
+`fakerk.py` are copied from Optio v0.30.0 (MIT licence). Update them when the
+base image moves to a new Optio release. Renovate does not auto-merge the base
+image, so a person can update the files in the same pull request. The copy has
+one change: the entrypoint starts `fakerk.py` with `/usr/bin/python3`. A
+repository that installs Python with mise puts a `python3` shim first on the
+`PATH`, and that shim can fail before the repository is cloned.
+
+Containers cannot run privileged inside this dockerd: runc fails to reopen
+`/dev/null`. Testcontainers starts its Ryuk cleanup container as privileged by
+default, so the image sets `TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=false`.
+With it, Bookarr's Testcontainers tests pass in the image.
+
+Published ports (`docker run -p`) work in the privileged mode. The `fakerk.py`
+docstring says that they do not, but its port driver is `implicit`, so dockerd
+forwards the ports itself. A local test published a port and reached it on
+`127.0.0.1`. The test ran without a pod user namespace.
 
 Repo pods for Bookarr use this image. Bookarr's tests use Testcontainers, which
 needs a Docker daemon. Optio runs `dockerd` in a privileged pod inside a pod
