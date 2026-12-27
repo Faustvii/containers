@@ -9,6 +9,9 @@
     },
     "playground": {
       "component": "playground"
+    },
+    "optio-agent-dind": {
+      "component": "optio-agent-dind"
     }
   }
 }

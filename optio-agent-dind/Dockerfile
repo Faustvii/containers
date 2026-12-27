@@ -1,0 +1,32 @@
+FROM docker.io/jdxcode/mise:2026.12.19@sha256:8e23abcdcdf40603b71e82b49dd31b6f139e5a62b8fb669cfda07e4a121693f1 AS mise
+
+FROM ghcr.io/jonwiggins/optio-agent-base:0.30.0@sha256:556ebd059452bf92534947bb839cc55dff4951294dd80cd2125e77629a8b89d1
+
+USER root
+
+# The same layer as Optio's images/dind.Dockerfile (v0.30.0): dockerd for
+# Docker-in-Docker repo pods, so Testcontainers can start containers.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends docker.io iptables fuse-overlayfs \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /var/lib/docker /var/run
+
+# Each repository installs its own toolchain with mise from its mise.toml.
+# The data directory stays in /home/agent, the repo pod's volume, so a pod
+# restart reuses the installed tools.
+COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
+
+# Optio starts dockerd through this entrypoint (apps/api/src/services/dind-pod.ts).
+# Copied unchanged from images/ at Optio v0.30.0 (MIT licence).
+COPY dind-entrypoint.sh /opt/optio/dind-entrypoint.sh
+COPY fakerk.py /opt/optio/fakerk.py
+RUN chmod +x /opt/optio/dind-entrypoint.sh
+
+USER agent
+
+ENV DOCKER_HOST=unix:///var/run/docker.sock \
+    MISE_YES=1 \
+    MISE_TRUSTED_CONFIG_PATHS=/workspace \
+    PATH=/home/agent/.local/share/mise/shims:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+ENTRYPOINT ["/opt/optio/dind-entrypoint.sh"]
