@@ -11,14 +11,19 @@
       "models": {
         "self-mistral-5-nano": {
           "name": "NemoChonk Nano",
-          "limit": { "context": 1048576, "output": 32768 }
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
         },
         "self-qwen3.8-flash-next": {
           "name": "Qwen3.8 Flash Next",
-          "limit": { "context": 262144, "output": 32768 }
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
         }
       }
     }
-  },
-  "permission": { "external_directory": "allow", "bash": "allow" }
+  }
 }
