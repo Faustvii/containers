@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "modelrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LLMKube ModelRouter",
+      "options": {
+        "baseURL": "http://modelrouter-router-proxy.ai.svc.cluster.local:8080/v1",
+        "apiKey": "unused"
+      },
+      "models": {
+        "self-mistral-5-nano": {
+          "name": "NemoChonk Nano",
+          "limit": { "context": 1048576, "output": 32768 }
+        },
+        "self-qwen3.8-flash-next": {
+          "name": "Qwen3.8 Flash Next",
+          "limit": { "context": 262144, "output": 32768 }
+        }
+      }
+    }
+  },
+  "permission": { "external_directory": "allow", "bash": "allow" }
+}
