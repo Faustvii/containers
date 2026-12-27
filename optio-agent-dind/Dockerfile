@@ -1,13 +1,18 @@
 FROM docker.io/jdxcode/mise:2026.12.19@sha256:8e23abcdcdf40603b71e82b49dd31b6f139e5a62b8fb669cfda07e4a121693f1 AS mise
 
+# Keep this tag on the Optio release that dind-entrypoint.sh and fakerk.py come
+# from. Renovate does not auto-merge it (.renovaterc.json5).
 FROM ghcr.io/jonwiggins/optio-agent-base:0.30.0@sha256:556ebd059452bf92534947bb839cc55dff4951294dd80cd2125e77629a8b89d1
 
 USER root
 
 # The same layer as Optio's images/dind.Dockerfile (v0.30.0): dockerd for
 # Docker-in-Docker repo pods, so Testcontainers can start containers.
+# The system libraries that a mise-installed .NET needs, as in Optio's
+# images/dotnet.Dockerfile: without libicu, dotnet stops at start.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends docker.io iptables fuse-overlayfs \
+        libicu74 libssl3t64 zlib1g libgssapi-krb5-2 tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /var/lib/docker /var/run
 
@@ -24,7 +29,11 @@ RUN chmod +x /opt/optio/dind-entrypoint.sh
 
 USER agent
 
+# Testcontainers starts its Ryuk cleanup container as privileged by default.
+# The nested rootless dockerd cannot start privileged containers (runc fails
+# to reopen /dev/null), so Ryuk runs unprivileged.
 ENV DOCKER_HOST=unix:///var/run/docker.sock \
+    TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=false \
     MISE_YES=1 \
     MISE_TRUSTED_CONFIG_PATHS=/workspace \
     PATH=/home/agent/.local/share/mise/shims:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

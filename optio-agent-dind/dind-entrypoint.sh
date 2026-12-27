@@ -51,7 +51,8 @@ if [ "$(id -u)" = 0 ]; then
   fi
 
   echo '{"rootless": true}' >/tmp/daemon.json
-  python3 /opt/optio/fakerk.py >/tmp/fakerk.log 2>&1 &
+  # Changed from upstream: the system interpreter, not a mise shim on PATH.
+  /usr/bin/python3 /opt/optio/fakerk.py >/tmp/fakerk.log 2>&1 &
 
   echo "[optio-dind] Starting Docker daemon (privileged pod)..."
   setsid dockerd \

@@ -17,5 +17,10 @@
       automergeType: "pr",
       platformAutomerge: true,
     },
+    {
+      description: "optio-agent-dind copies dind-entrypoint.sh and fakerk.py from the same Optio release, so a person updates them together",
+      matchPackageNames: ["ghcr.io/jonwiggins/optio-agent-base"],
+      automerge: false,
+    },
   ],
 }
