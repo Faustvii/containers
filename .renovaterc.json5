@@ -1,25 +1,41 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
-    "github>home-operations/renovate-presets#12.0.0",
-    "github>Faustvii/home-ops//.renovate/labels.json5",
+    'github>home-operations/renovate-presets#12.0.0',
+    'github>Faustvii/home-ops//.renovate/labels.json5',
   ],
-  dependencyDashboard: true,
-  dependencyDashboardTitle: "Renovate Dashboard 🤖",
-  suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],
-  postUpdateOptions: ["gomodTidy"],
-  semanticCommits: "enabled",
+  dependencyDashboard: {
+    enabled: true,
+    title: 'Renovate Dashboard 🤖',
+  },
+  suppressNotifications: [
+    'prEditedNotification',
+    'prIgnoreNotification',
+  ],
+  postUpdateOptions: [
+    'gomodTidy',
+  ],
+  semanticCommits: 'enabled',
   packageRules: [
     {
-      description: "Auto-merge updates once kritika approves",
-      matchUpdateTypes: ["major", "minor", "patch", "digest", "pin", "pinDigest"],
+      description: 'Auto-merge updates once kritika approves',
+      matchUpdateTypes: [
+        'major',
+        'minor',
+        'patch',
+        'digest',
+        'pin',
+        'pinDigest',
+      ],
       automerge: true,
-      automergeType: "pr",
+      automergeType: 'pr',
       platformAutomerge: true,
     },
     {
-      description: "optio-agent-dind copies dind-entrypoint.sh and fakerk.py from the same Optio release, so a person updates them together",
-      matchPackageNames: ["ghcr.io/jonwiggins/optio-agent-base"],
+      description: 'optio-agent-dind copies dind-entrypoint.sh and fakerk.py from the same Optio release, so a person updates them together',
+      matchPackageNames: [
+        'ghcr.io/jonwiggins/optio-agent-base',
+      ],
       automerge: false,
     },
   ],
