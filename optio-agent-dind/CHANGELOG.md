@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Faustvii/containers/compare/optio-agent-dind-v1.0.0...optio-agent-dind-v1.1.0) (2026-12-27)
+
+
+### Features
+
+* **optio-agent-dind:** bake the ModelRouter OpenCode provider into the image ([#67](https://github.com/Faustvii/containers/issues/67)) ([3326a8b](https://github.com/Faustvii/containers/commit/3326a8bd53ff92279fb9d7b473edf7c59f240049))
+
 ## 1.0.0 (2026-12-27)
 
 
