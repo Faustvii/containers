@@ -1,4 +1,4 @@
-FROM docker.io/jdxcode/mise:2026.12.22@sha256:e1f5580ab239e3eee23fddfcc3c0695c59e9de6a54607d73f9389d13fa73d455 AS mise
+FROM docker.io/jdxcode/mise:2026.12.23@sha256:dd4b1599cfb3b0d7c06ce8bb91e1bae6d54a871c9734daab45143dfcd176f8b9 AS mise
 
 # Keep this tag on the Optio release that dind-entrypoint.sh and fakerk.py come
 # from. Renovate does not auto-merge it (.renovaterc.json5).
